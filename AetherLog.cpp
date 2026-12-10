@@ -8,11 +8,9 @@ const int MAX_LOGS = 100;
 const int SKY_ROWS = 4;
 const int SKY_COLS = 6;
 
-enum UserRole {
-    ROLE_OBSERVER = 1,
-    ROLE_ASTRONOMER = 2,
-    ROLE_ADMIN = 3
-};
+const int ROLE_OBSERVER = 1;
+const int ROLE_ASTRONOMER = 2;
+const int ROLE_ADMIN = 3;
 
 struct CelestialBody {
     string name;
@@ -32,7 +30,7 @@ struct ObservationLog {
     int rating;
 };
 
-// Load a few default stars and planets to start with
+// Fill starting bodies so the catalog isn't empty on first run
 void seedBodies(CelestialBody bodies[], int* count) {
     bodies[0] = {"Aldebaran", "Star", 0.85, 4.60, 16.51};
     bodies[1] = {"Betelgeuse", "Star", 0.50, 5.92, 7.41};
