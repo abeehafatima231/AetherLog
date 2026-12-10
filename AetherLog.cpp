@@ -11,7 +11,7 @@ const int SKY_COLS = 6;
 enum UserRole {
     ROLE_OBSERVER = 1,
     ROLE_ASTRONOMER = 2,
-    ROLE_ADMIN = 3;
+    ROLE_ADMIN = 3
 };
 
 struct CelestialBody {
@@ -32,6 +32,7 @@ struct ObservationLog {
     int rating;
 };
 
+// Load a few default stars and planets to start with
 void seedBodies(CelestialBody bodies[], int* count) {
     bodies[0] = {"Aldebaran", "Star", 0.85, 4.60, 16.51};
     bodies[1] = {"Betelgeuse", "Star", 0.50, 5.92, 7.41};
@@ -60,18 +61,21 @@ int main() {
 
     int bodyCount = 0;
     int logCount = 0;
-    int roleNum = 1;
+    int roleChoice = ROLE_OBSERVER;
     string userName;
 
     cout << "Enter your name: ";
     getline(cin, userName);
+    if (userName.empty()) {
+        getline(cin, userName);
+    }
 
     cout << "Role (1=Observer, 2=Astronomer, 3=Admin): ";
-    cin >> roleNum;
+    cin >> roleChoice;
     cin.ignore();
 
-    if (roleNum < ROLE_OBSERVER || roleNum > ROLE_ADMIN) {
-        roleNum = ROLE_OBSERVER;
+    if (roleChoice < ROLE_OBSERVER || roleChoice > ROLE_ADMIN) {
+        roleChoice = ROLE_OBSERVER;
     }
 
     seedBodies(catalog, &bodyCount);
