@@ -1,5 +1,6 @@
 #include <iostream>
 #include <string>
+#include <cmath>
 
 using namespace std;
 
@@ -12,12 +13,17 @@ const int ROLE_OBSERVER = 1;
 const int ROLE_ASTRONOMER = 2;
 const int ROLE_ADMIN = 3;
 
+const double PI = 3.14159265358979323846;
+
 struct CelestialBody {
     string name;
     string type;
     double magnitude;
     double raHours;
     double decDeg;
+    double x;
+    double y;
+    double z;
 };
 
 struct ObservationLog {
@@ -30,15 +36,28 @@ struct ObservationLog {
     int rating;
 };
 
-// Fill starting bodies so the catalog isn't empty on first run
+// Computes unit-sphere (x, y, z) coordinates from RA (hours) and Dec (degrees)
+void computeXYZ(CelestialBody& body) {
+    double raRad = body.raHours * (PI / 12.0);
+    double decRad = body.decDeg * (PI / 180.0);
+    body.x = cos(decRad) * cos(raRad);
+    body.y = cos(decRad) * sin(raRad);
+    body.z = sin(decRad);
+}
+
+// Seed default celestial bodies so the catalog starts with sample data
 void seedBodies(CelestialBody bodies[], int* count) {
-    bodies[0] = {"Aldebaran", "Star", 0.85, 4.60, 16.51};
-    bodies[1] = {"Betelgeuse", "Star", 0.50, 5.92, 7.41};
-    bodies[2] = {"Jupiter", "Planet", -2.20, 4.85, 21.60};
-    bodies[3] = {"Mars", "Planet", -0.80, 7.40, 23.10};
-    bodies[4] = {"Saturn", "Planet", 0.60, 22.80, -9.40};
-    bodies[5] = {"Sirius", "Star", -1.46, 6.75, -16.72};
+    bodies[0] = {"Aldebaran", "Star", 0.85, 4.60, 16.51, 0.0, 0.0, 0.0};
+    bodies[1] = {"Betelgeuse", "Star", 0.50, 5.92, 7.41, 0.0, 0.0, 0.0};
+    bodies[2] = {"Jupiter", "Planet", -2.20, 4.85, 21.60, 0.0, 0.0, 0.0};
+    bodies[3] = {"Mars", "Planet", -0.80, 7.40, 23.10, 0.0, 0.0, 0.0};
+    bodies[4] = {"Saturn", "Planet", 0.60, 22.80, -9.40, 0.0, 0.0, 0.0};
+    bodies[5] = {"Sirius", "Star", -1.46, 6.75, -16.72, 0.0, 0.0, 0.0};
     *count = 6;
+
+    for (int i = 0; i < *count; i++) {
+        computeXYZ(bodies[i]);
+    }
 }
 
 void showBodies(const CelestialBody bodies[], int count) {
@@ -48,7 +67,9 @@ void showBodies(const CelestialBody bodies[], int count) {
              << " [" << bodies[i].type << "]"
              << " | Mag: " << bodies[i].magnitude
              << " | RA: " << bodies[i].raHours << "h"
-             << " | Dec: " << bodies[i].decDeg << " deg\n";
+             << " | Dec: " << bodies[i].decDeg << " deg"
+             << " | XYZ: (" << bodies[i].x << ", "
+             << bodies[i].y << ", " << bodies[i].z << ")\n";
     }
 }
 
