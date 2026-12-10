@@ -1,0 +1,14 @@
+# Compiled C++ binaries and object files
+*.exe
+*.out
+*.o
+*.obj
+*.dSYM/
+
+# Build folders
+build/
+
+# IDE / OS files
+.vscode/
+.DS_Store
+Thumbs.db
